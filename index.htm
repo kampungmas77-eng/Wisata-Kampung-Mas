@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jelajah Fakfak — Negeri Pala & Sejuta Keindahan Alam</title>
+    
+    <!-- Google Fonts: Playfair Display (untuk judul elegan) & Plus Jakarta Sans (untuk teks bersih & modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. VARIABEL WARNA & RESET DASAR
+           ========================================================================== */
+        :root {
+            /* Palet Warna Tropis Elegan */
+            --primary-ocean: #025E73;      /* Biru Laut Dalam */
+            --ocean-light: #0A8791;        /* Biru Toska Tropis */
+            --emerald: #0A6847;            /* Hijau Zamrud Hutan Pala */
+            --gold-accent: #D4A373;        /* Aksen Emas Hangat */
+            --gold-bright: #E9C46A;        /* Emas Cerah untuk Hover/Highlight */
+            --bg-clean: #F8FAFC;           /* Putih Bersih Lembut */
+            --surface-white: #FFFFFF;      /* Putih Murni untuk Kartu */
+            --text-dark: #1E293B;          /* Teks Utama Gelap */
+            --text-muted: #64748B;         /* Teks Sekunder */
+            --border-light: #E2E8F0;       /* Garis Pemisah Halus */
+            
+            /* Tipografi */
+            --font-heading: 'Playfair Display', Georgia, serif;
+            --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+            /* Bayangan & Radius */
+            --shadow-sm: 0 4px 6px -1px rgba(2, 94, 115, 0.06);
+            --shadow-md: 0 10px 25px -5px rgba(2, 94, 115, 0.1);
+            --shadow-lg: 0 20px 35px -10px rgba(2, 94, 115, 0.15);
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-clean);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ==========================================================================
+           2. HEADER & NAVIGASI RESPONSIF
+           ========================================================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 76px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-ocean);
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary-ocean), var(--emerald));
+            color: var(--surface-white);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            position: relative;
+            padding: 6px 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--gold-accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-ocean);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Tombol Hamburger untuk Mobile (CSS Checkbox Hack) */
+        #nav-toggle {
+            display: none;
+        }
+
+        .nav-toggle-label {
+            display: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .hamburger {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background-color: var(--primary-ocean);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .hamburger::before,
+        .hamburger::after {
+            content: '';
+            position: absolute;
+            width: 26px;
+            height: 2px;
+            background-color: var(--primary-ocean);
+            transition: var(--transition);
+        }
+
+        .hamburger::before { top: -8px; }
+        .hamburger::after { top: 8px; }
+
+        /* ==========================================================================
+           3. HERO SECTION
+           ========================================================================== */
+        .hero {
+            position: relative;
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--surface-white);
+            padding: 120px 20px 80px;
+            /* Latar belakang gradasi tropis mendalam dengan sentuhan pola halus */
+            background: 
+                linear-gradient(135deg, rgba(2, 94, 115, 0.88) 0%, rgba(10, 104, 71, 0.82) 100%),
+                url('DJI_0812.jpg') center/cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 820px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(233, 196, 106, 0.2);
+            border: 1px solid var(--gold-bright);
+            color: var(--gold-bright);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            line-height: 1.15;
+            margin-bottom: 1.25rem;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            font-weight: 400;
+        }
+
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold-accent));
+            color: #1A202C;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 15px 34px;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(233, 196, 106, 0.35);
+            transition: var(--transition);
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(233, 196, 106, 0.5);
+            filter: brightness(1.05);
+        }
+
+        /* ==========================================================================
+           4. SECTION UMUM & JUDUL
+           ========================================================================== */
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 55px;
+        }
+
+        .section-subtitle {
+            color: var(--emerald);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+            color: var(--primary-ocean);
+            margin-bottom: 14px;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* ==========================================================================
+           5. DAFTAR DESTINASI WISATA (GRID KARTU)
+           ========================================================================== */
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--surface-white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(2, 94, 115, 0.2);
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            background-color: #E2E8F0;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .card:hover .card-img-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .card-category {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background-color: rgba(255, 255, 255, 0.94);
+            color: var(--primary-ocean);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-category.sejarah { color: #9A3412; }
+        .card-category.bahari { color: var(--primary-ocean); }
+        .card-category.alam { color: var(--emerald); }
+        .card-category.agro { color: #854D0E; }
+
+        .card-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .card-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .card-location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--emerald);
+            padding-top: 14px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* ==========================================================================
+           6. BUDAYA, FILOSOFI & KULINER KHAS
+           ========================================================================== */
+        .culture-section {
+            background: linear-gradient(180deg, #F0F7F9 0%, var(--bg-clean) 100%);
+        }
+
+        .culture-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: stretch;
+        }
+
+        .philosophy-box {
+            background: linear-gradient(135deg, var(--primary-ocean), var(--emerald));
+            color: var(--surface-white);
+            padding: 45px 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .philosophy-badge {
+            display: inline-block;
+            align-self: flex-start;
+            background-color: rgba(255, 255, 255, 0.15);
+            color: var(--gold-bright);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .philosophy-box h3 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .philosophy-box p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.02rem;
+            margin-bottom: 16px;
+        }
+
+        .culinary-box {
+            background-color: var(--surface-white);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .culinary-box h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--primary-ocean);
+            margin-bottom: 24px;
+        }
+
+        .culinary-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .culinary-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-clean);
+            transition: var(--transition);
+        }
+
+        .culinary-item:hover {
+            background-color: #EDF6F9;
+            transform: translateX(6px);
+        }
+
+        .culinary-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            background-color: rgba(212, 163, 115, 0.2);
+            color: #9A6B38;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .culinary-info h4 {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .culinary-info p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           7. GALERI SINGKAT
+           ========================================================================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            height: 240px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 16px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+            color: var(--surface-white);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* ==========================================================================
+           8. FOOTER & KONTAK
+           ========================================================================== */
+        .footer {
+            background-color: #0B252C;
+            color: rgba(255, 255, 255, 0.85);
+            padding: 70px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand h3 {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            color: var(--surface-white);
+            margin-bottom: 14px;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            max-width: 360px;
+        }
+
+        .footer-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            margin-bottom: 18px;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-bright);
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        /* ==========================================================================
+           9. ANIMASI & MEDIA QUERIES (RESPONSIVITAS)
+           ========================================================================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .culture-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle-label {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 76px;
+                left: 0;
+                width: 100%;
+                background-color: var(--surface-white);
+                flex-direction: column;
+                gap: 0;
+                border-bottom: 1px solid var(--border-light);
+                box-shadow: var(--shadow-md);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.35s ease;
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+                border-top: 1px solid var(--border-light);
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 15px 0;
+            }
+
+            /* Tampilkan menu saat checkbox dicentang */
+            #nav-toggle:checked ~ .nav-links {
+                max-height: 360px;
+            }
+
+            /* Animasi ikon hamburger menjadi X */
+            #nav-toggle:checked ~ .nav-toggle-label .hamburger {
+                background-color: transparent;
+            }
+            #nav-toggle:checked ~ .nav-toggle-label .hamburger::before {
+                transform: rotate(45deg);
+                top: 0;
+            }
+            #nav-toggle:checked ~ .nav-toggle-label .hamburger::after {
+                transform: rotate(-45deg);
+                top: 0;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         HEADER & NAVIGASI
+         ====================================================================== -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#beranda" class="logo">
+                <span class="logo-icon">🌴</span>
+                <span>Jelajah Fakfak</span>
+            </a>
+
+            <!-- Checkbox untuk toggle menu mobile tanpa JavaScript -->
+            <input type="checkbox" id="nav-toggle" aria-label="Toggle Menu">
+            <label for="nav-toggle" class="nav-toggle-label">
+                <span class="hamburger"></span>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="beranda" class="relative pt-20 min-h-[88vh] flex items-center justify-center overflow-hidden bg-slate-900">
+        <!-- Latar Belakang Gradien & Gambar -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Air_terjun_kiti_kiti.jpg?width=1600" 
+                 alt="Pemandangan Alam Air Terjun Kiti-Kiti Fakfak" 
+                 onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80'"
+                 class="w-full h-full object-cover opacity-50">
+            <div class="absolute inset-0 bg-gradient-to-b from-ocean-900/80 via-slate-900/60 to-slate-900/90"></div>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section id="beranda" class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">Papua Barat • Indonesia</span>
+            <h1>Pesona Fakfak: Negeri Pala & Sejuta Keindahan Alam</h1>
+            <p>
+                Temukan surga tersembunyi di ujung barat Papua. Dari air terjun yang jatuh langsung ke lautan biru, 
+                jejak sejarah prasejarah, hingga kehangatan toleransi di tanah pala.
+            </p>
+            <a href="#destinasi" class="btn-cta">
+                <span>Jelajahi Destinasi</span>
+                <span>&rarr;</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         DAFTAR LENGKAP TEMPAT WISATA FAKFAK
+         ====================================================================== -->
+    <section id="destinasi" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Destinasi Pilihan</span>
+                <h2 class="section-title">Keajaiban Wisata Kabupaten Fakfak</h2>
+                <p class="section-desc">
+                    Jelajahi 10 destinasi ikonik yang memadukan keindahan bahari, keunikan alam tropis, 
+                    dan warisan sejarah yang tak ternilai.
+                </p>
+            </div>
+
+            <div class="destinations-grid">
+                
+                <!-- 1. Air Terjun Kiti-Kiti -->
+                <article class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://placehold.co/600x400/025E73/FFFFFF?text=Air+Terjun+Kiti-Kiti" 
+                             alt="Air Terjun Kiti-Kiti" 
+                             onerror="this.src='https://placehold.co/600x400/025E73/FFFFFF?text=Kiti-Kiti'">
+                        <span class="card-category alam">Wisata Alam</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Air Terjun Kiti-Kiti</h3>
+                        <p class="card-text">
+                            Fenomena alam langka di mana aliran air terjun tawar yang segar jatuh langsung ke laut lepas yang jernih, dikelilingi hutan tropis yang asri.
+                        </p>
+                        <div class="card-location">
+                            <span>📍</span> Distrik Karas, Kabupaten Fakfak
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. Pantai Pasir Putih -->
+                <article class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://placehold.co/600x400/0A8791/FFFFFF?text=Pantai+Pasir+Putih" 
+                             alt="Pantai Pasir Putih"
+                             onerror="this.src='https://placehold.co/600x400/0A8791/FFFFFF?text=Pasir+Putih'">
+                        <span class="card-category bahari">Wisata Bahari</span>
+                    </div>
+                    <div class="card-body">
+            <!-- Grid Card Tempat Wisata (9 Destinasi) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="destinasi-grid">
+
+                <!-- 1. Pulau Tubir Seram -->
+                <article data-category="Bahari" class="destinasi-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?auto=format&fit=crop&w=800&q=80" alt="Pulau Tubir Seram Fakfak" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-ocean-600 text-white shadow">Bahari</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-ocean-600 transition-colors">Pulau Tubir Seram</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed flex-1">
+                            Pulau eksotis dengan perpaduan bukit hijau yang menawan dan taman bawah laut yang memukau, sangat ideal untuk snorkeling dan fotografi alam.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-ocean-700">
+                            <span>Perairan Fakfak, Papua Barat</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. Air Terjun Kiti-Kiti -->
+                <article data-category="Alam" class="destinasi-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Air_terjun_kiti_kiti.jpg?width=800" 
+                             onerror="this.src='https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=80'"
+                             alt="Air Terjun Kiti-Kiti Fakfak" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow">Alam</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">Air Terjun Kiti-Kiti</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed flex-1">
+                            Fenomena alam langka di mana air terjun segar mengalir deras dan jatuh langsung ke laut lepas, dikelilingi terumbu karang indah dan hutan tropis.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-ocean-700">
+                            <span>Distrik Karas, Fakfak</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. Pantai Patawana -->
+                <article data-category="Bahari" class="destinasi-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Pantai Patawana Fakfak" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-ocean-600 text-white shadow">Bahari</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-ocean-600 transition-colors">Pantai Patawana</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed flex-1">
+                            Memiliki garis pantai yang panjang dengan deretan pohon kelapa yang melambai. Tempat terbaik menikmati pemandangan matahari terbenam yang romantis.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-ocean-700">
+                            <span>Distrik Fakfak Timur</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. Situs Purbakala Tapurarang -->
+                <article data-category="Sejarah" class="destinasi-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Situs_Purbakala_Tapurarang_Kokas_di_Distrik_Kokas_Kabupaten_Fakfak,_Provinsi_Papua_Barat_Indonesia.jpg?width=800" 
+                             onerror="this.src='https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80'"
+                             alt="Situs Purbakala Tapurarang Kokas" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-nutmeg-600 text-white shadow">Sejarah</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-nutmeg-600 transition-colors">Situs Purbakala Tapurarang</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed flex-1">
+                            Lukisan cap tangan prasejarah berwarna merah darah di tebing karang terjal tepi laut, menyimpan misteri peradaban manusia purba ribuan tahun silam.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-ocean-700">
+                            <span>Distrik Kokas, Fakfak</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. Pulau Ugar -->
+                <article data-category="Bahari" class="destinasi-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" alt="Pulau Ugar Kokas" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-ocean-600 text-white shadow">Bahari &amp; Budaya</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-ocean-600 transition-colors">Pulau Ugar</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed flex-1">
+                            Destinasi wisata bahari dan budaya di kawasan Kokas yang menawarkan gugusan pulau karst menawan serta keramahan masyarakat pesisir.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-ocean-700">
+                            <span>Distrik Kokas, Fakfak</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. Pantai Pasir Putih Werba -->
+                <article data-category="Bahari" class="destinasi-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=800&q=80" alt="Pantai Pasir Putih Werba Fakfak" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-ocean-600 text-white shadow">Bahari</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-ocean-600 transition-colors">Pantai Pasir Putih Werba</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed flex-1">
+                            Pantai populer favorit warga dan wisatawan dengan hamparan pasir putih sehalus tepung, air laut jernih kebiruan, dan ombak yang tenang.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-ocean-700">
+                            <span>Kampung Werba, Fakfak Barat</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 7. Masjid Tua Patimburak -->
+                <article data-category="Sejarah" class="destinasi-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Masjid_Tua_Patimburak.jpg?width=800" 
+                             onerror="this.src='https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=800&q=80'"
+                             alt="Masjid Tua Patimburak Fakfak" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-nutmeg-600 text-white shadow">Sejarah</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-nutmeg-600 transition-colors">Masjid Tua Patimburak</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed flex-1">
+                            Masjid bersejarah peninggalan tahun 1870 yang memadukan arsitektur akulturasi budaya lokal, Islam, dan Eropa. Simbol toleransi di Papua Barat.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-ocean-700">
+                            <span>Kampung Patimburak, Kokas</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 8. Goa Jepang -->
+                <article data-category="Sejarah" class="destinasi-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1504333638930-c8787321eee0?auto=format&fit=crop&w=800&q=80" alt="Goa Jepang Fakfak" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-nutmeg-600 text-white shadow">Sejarah</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-nutmeg-600 transition-colors">Goa Jepang</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed flex-1">
+                            Situs peninggalan Perang Dunia II berupa terowongan pertahanan tentara Jepang yang menembus bukit karang dengan nilai sejarah yang tinggi.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-ocean-700">
+                            <span>Distrik Fakfak, Papua Barat</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 9. Hutan Pala Fakfak -->
+                <article data-category="Alam" class="destinasi-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=800&q=80" alt="Hutan Pala Fakfak" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow">Alam</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">Hutan Pala Fakfak</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed flex-1">
+                            Kawasan perkebunan pala tradisional (Pala Tomandin) yang rimbun dan sejuk, menjadi sumber penghidupan sekaligus agrowisata khas Kota Pala.
+                        </p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-ocean-700">
+                            <span>Perbukitan Fakfak</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         BUDAYA, FILOSOFI & KULINER KHAS
+         ====================================================================== -->
+    <section id="budaya" class="section culture-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Jati Diri & Cita Rasa</span>
+                <h2 class="section-title">Budaya & Oleh-Oleh Khas Fakfak</h2>
+                <p class="section-desc">
+                    Lebih dari sekadar panorama alam, Fakfak menyimpan nilai toleransi luhur dan kekayaan kuliner berbasis pala.
+                </p>
+            </div>
+
+            <div class="culture-grid">
+                <!-- Filosofi Satu Tungku Tiga Batu -->
+                <div class="philosophy-box">
+                    <span class="philosophy-badge">Filosofi Lokal</span>
+                    <h3>"Satu Tungku Tiga Batu"</h3>
+                    <p>
+                        Semboyan luhur masyarakat Fakfak yang melambangkan kerukunan hidup antarumat beragama dan kekerabatan yang kokoh. 
+                        Layaknya tiga batu penyangga tungku api yang menopang satu periuk, masyarakat hidup berdampingan dalam damai.
+                    </p>
+                    <p>
+                        Filosofi ini terasa nyata saat Anda berkunjung ke Fakfak—setiap tamu disambut dengan hangat tanpa memandang perbedaan.
+                    </p>
+                </div>
+
+                <!-- Kuliner & Oleh-Oleh Khas -->
+                <div class="culinary-box">
+                    <h3>Kuliner & Buah Tangan Wajib</h3>
+                    <div class="culinary-list">
+                        <div class="culinary-item">
+                            <div class="culinary-icon">🌰</div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="overflow-hidden rounded-2xl shadow-sm group aspect-square">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Air_terjun_kiti_kiti.jpg?width=600" 
+                         onerror="this.src='https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=600&q=80'"
+                         alt="Galeri Air Terjun Kiti-Kiti" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-sm group aspect-square">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Masjid_Tua_Patimburak.jpg?width=600" 
+                         onerror="this.src='https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=600&q=80'"
+                         alt="Galeri Masjid Tua Patimburak" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-sm group aspect-square">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Situs_Purbakala_Tapurarang_Kokas_di_Distrik_Kokas_Kabupaten_Fakfak,_Provinsi_Papua_Barat_Indonesia.jpg?width=600" 
+                         onerror="this.src='https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80'"
+                         alt="Galeri Situs Purbakala Tapurarang" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-sm group aspect-square">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Papeda_Ikan_Kuah_Kuning.jpg?width=600" 
+                         onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80'"
+                         alt="Galeri Kuliner Papeda Ikan Kuah Kuning" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         GALERI SINGKAT
+         ====================================================================== -->
+    <section id="galeri" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Lensa Fakfak</span>
+                <h2 class="section-title">Galeri Pesona Alam</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://placehold.co/500x500/025E73/FFFFFF?text=Kiti-Kiti+Dari+Laut" alt="Galeri Kiti-Kiti">
+                    <div class="gallery-caption">Air Terjun Kiti-Kiti</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://placehold.co/500x500/0A6847/FFFFFF?text=Pala+Tomandin" alt="Galeri Pala">
+                    <div class="gallery-caption">Panen Pala Tomandin</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://placehold.co/500x500/0A8791/FFFFFF?text=Senja+Pasir+Putih" alt="Galeri Senja">
+                    <div class="gallery-caption">Senja di Pasir Putih</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://placehold.co/500x500/9A3412/FFFFFF?text=Tebing+Tapurarang" alt="Galeri Tapurarang">
+                    <div class="gallery-caption">Situs Tapurarang</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         FOOTER & KONTAK
+         ====================================================================== -->
+    <footer id="kontak" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Jelajah Fakfak</h3>
+                    <p>
+                        Portal informasi pariwisata resmi untuk memperkenalkan pesona alam, sejarah, dan budaya Kabupaten Fakfak, Papua Barat kepada dunia.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Tautan Cepat</h4>
+                    <ul class="footer-links">
+                        <li><a href="#beranda">Beranda</a></li>
+                        <li><a href="#destinasi">Daftar Destinasi</a></li>
+                        <li><a href="#budaya">Budaya & Kuliner</a></li>
+                        <li><a href="#galeri">Galeri Foto</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h4 class="footer-title">Informasi Kontak</h4>
+                    <p><span>🏢</span> Dinas Pariwisata & Kebudayaan Kab. Fakfak<br>Jl. Jenderal Sudirman, Fakfak, Papua Barat</p>
+                    <p><span>📧</span> info@jelajahfakfak.go.id</p>
+                    <p><span>📞</span> (0956) 221-XXX</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Jelajah Fakfak — Negeri Pala, Papua Barat. Seluruh Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
